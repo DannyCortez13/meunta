@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Me-Únta! – Crema Untable Vegana Peruana</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #7AA83A;
+    --naranja: #F45A29;
+    --amarillo: #F8C328;
+    --marron: #5B4035;
+    --beige: #F5E7D0;
+    --blanco: #FFFFFF;
+    --verde-dark: #5c7f28;
+    --naranja-dark: #c9451d;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--blanco);
+    color: var(--marron);
+    overflow-x: hidden;
+  }
+
+  /* ======================== NAV ======================== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(245,231,208,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 3px solid var(--amarillo);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 4%;
+    gap: 1rem;
+  }
+
+  .nav-logo {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: var(--naranja);
+    text-decoration: none;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .nav-logo span { color: var(--verde); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 20px;
+    text-decoration: none;
+    color: var(--marron);
+    transition: all .2s;
+  }
+  .nav-links a:hover { background: var(--verde); color: #fff; }
+
+  .btn-cta-nav {
+    background: var(--naranja);
+    color: #fff !important;
+    padding: 0.5rem 1.2rem !important;
+    border-radius: 30px !important;
+    font-weight: 800 !important;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(244,90,41,0.4);
+    transition: transform .2s, box-shadow .2s !important;
+  }
+  .btn-cta-nav:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(244,90,41,0.5) !important; background: var(--naranja) !important; }
+
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background: var(--marron);
+    border-radius: 3px;
+    transition: all .3s;
+  }
+
+  /* ======================== HERO ======================== */
+  #inicio {
+    min-height: 100vh;
+    background: var(--beige);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 5rem 4% 3rem;
+  }
+
+  /* Diagonal stripes background */
+  #inicio::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      rgba(248,195,40,0.18) 18px,
+      rgba(248,195,40,0.18) 36px
+    );
+    z-index: 0;
+  }
+
+  /* Organic blobs */
+  .blob {
+    position: absolute;
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+    z-index: 0;
+    opacity: .85;
+  }
+  .blob-1 { width: 520px; height: 520px; background: var(--amarillo); top: -120px; right: -100px; animation: blobFloat 7s ease-in-out infinite; }
+  .blob-2 { width: 280px; height: 280px; background: var(--verde); bottom: 40px; left: -80px; animation: blobFloat 9s ease-in-out infinite reverse; opacity: .6; }
+  .blob-3 { width: 180px; height: 180px; background: var(--naranja); top: 60%; left: 45%; animation: blobFloat 6s ease-in-out infinite 2s; opacity: .4; }
+
+  @keyframes blobFloat {
+    0%, 100% { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; transform: translate(0,0); }
+    33% { border-radius: 40% 60% 30% 70% / 60% 40% 50% 50%; transform: translate(10px,-15px); }
+    66% { border-radius: 50% 50% 40% 60% / 40% 60% 60% 40%; transform: translate(-8px,10px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--verde);
+    color: #fff;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.3rem 1rem;
+    border-radius: 30px;
+    margin-bottom: 1rem;
+  }
+
+  .hero-title {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .hero-title .line1 { color: var(--naranja); display: block; }
+  .hero-title .line2 { color: var(--verde); display: block; }
+  .hero-title .line3 { color: var(--marron); display: block; }
+
+  .hero-sub {
+    font-size: 0.97rem;
+    line-height: 1.7;
+    color: #6b4e3d;
+    margin-bottom: 1.5rem;
+    max-width: 480px;
+  }
+
+  .hero-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 1.8rem;
+  }
+  .price-label { font-family: 'Poppins', sans-serif; font-size: 0.8rem; color: #888; text-decoration: line-through; }
+  .price-main {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 2.6rem;
+    color: var(--naranja);
+    line-height: 1;
+  }
+  .price-tag {
+    background: var(--verde);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--naranja);
+    color: #fff;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: 0 4px 16px rgba(244,90,41,.4);
+    transition: all .25s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(244,90,41,.5); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--marron);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    border: 2.5px solid var(--marron);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all .25s;
+  }
+  .btn-secondary:hover { background: var(--marron); color: #fff; }
+
+  /* Product image placeholder */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .product-ring {
+    width: 380px;
+    height: 380px;
+    background: var(--amarillo);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(248,195,40,.4);
+    position: relative;
+    animation: floatProduct 4s ease-in-out infinite;
+  }
+
+  @keyframes floatProduct {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+
+  /* REEMPLAZAR POR IMAGEN REAL DEL PRODUCTO */
+  .product-placeholder {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, #c8844a 0%, #8b5e3c 50%, #5B4035 100%);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,.8);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+    text-align: center;
+    gap: 0.3rem;
+    box-shadow: inset 0 -10px 30px rgba(0,0,0,.2);
+  }
+  .product-placeholder .jar-icon { font-size: 3rem; }
+
+  .float-sticker {
+    position: absolute;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 0.75rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 20px;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .sticker-v { background: var(--verde); color: #fff; top: 10px; right: -20px; transform: rotate(8deg); }
+  .sticker-o { background: var(--naranja); color: #fff; bottom: 20px; left: -20px; transform: rotate(-6deg); }
+
+  /* ======================== SECTIONS SHARED ======================== */
+  section { padding: 5rem 4%; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-eyebrow {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--naranja);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--marron);
+    line-height: 1.2;
+  }
+  .section-title span { color: var(--verde); }
+
+  /* ======================== BENEFICIOS ======================== */
+  #beneficios { background: #fff; }
+
+  .benefits-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .benefit-card {
+    background: var(--beige);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all .3s;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  .benefit-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .benefit-card:hover {
+    border-color: var(--verde);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(122,168,58,.2);
+  }
+
+  .benefit-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--verde);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.9rem;
+    transition: background .3s;
+  }
+  .benefit-card:hover .benefit-icon { background: var(--naranja); }
+
+  .benefit-card h3 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--marron);
+    margin-bottom: 0.4rem;
+  }
+  .benefit-card p { font-size: 0.85rem; color: #7a6055; line-height: 1.6; }
+
+  /* ======================== INGREDIENTES ======================== */
+  #producto { background: var(--beige); }
+
+  .ingredients-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .ingredient-card {
+    background: var(--blanco);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(91,64,53,.1);
+    transition: all .3s;
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  .ingredient-card.visible { opacity: 1; transform: scale(1); }
+  .ingredient-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 16px 40px rgba(91,64,53,.2); }
+
+  /* REEMPLAZAR POR FOTOS REALES DEL PRODUCTO */
+  .ingredient-img {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+  }
+  .ing-canihua { background: linear-gradient(135deg, #9b4f96 0%, #6b2d6b 100%); }
+  .ing-algarrobo { background: linear-gradient(135deg, #8B4513 0%, #4a2509 100%); }
+  .ing-cacao { background: linear-gradient(135deg, #5B4035 0%, #2e1f18 100%); }
+  .ing-mani { background: linear-gradient(135deg, #c8a84b 0%, #8b6914 100%); }
+  .ing-coco { background: linear-gradient(135deg, #5aad67 0%, #2d6b38 100%); }
+
+  .ingredient-body { padding: 1.2rem 1rem; }
+  .ingredient-body h3 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--marron);
+    margin-bottom: 0.3rem;
+  }
+  .ingredient-body p { font-size: 0.82rem; color: #7a6055; line-height: 1.5; }
+
+  /* ======================== NUTRICIÓN ======================== */
+  #nutricion { background: #fff; }
+
+  .nutrition-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .nutrition-card {
+    background: var(--marron);
+    color: #fff;
+    border-radius: 24px;
+    padding: 2rem 1.8rem;
+    box-shadow: 0 8px 32px rgba(91,64,53,.3);
+  }
+  .nutrition-card h3 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+    color: var(--amarillo);
+    border-bottom: 2px solid rgba(255,255,255,.2);
+    padding-bottom: 0.8rem;
+  }
+  .nut-row { display: flex; justify-content: space-between; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 0.85rem; }
+  .nut-row:last-child { border: none; }
+  .nut-label { font-weight: 500; }
+  .nut-val { font-weight: 700; color: var(--amarillo); }
+  .nut-note { margin-top: 1.2rem; font-size: 0.75rem; color: rgba(255,255,255,.65); line-height: 1.5; font-style: italic; }
+
+  .nutrition-table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  thead th {
+    background: var(--verde);
+    color: #fff;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    padding: 0.85rem 1rem;
+    text-align: left;
+  }
+  thead th:first-child { border-radius: 14px 0 0 0; }
+  thead th:last-child { border-radius: 0 14px 0 0; }
+  tbody tr:nth-child(odd) { background: var(--beige); }
+  tbody tr:nth-child(even) { background: #fff; }
+  tbody td { padding: 0.7rem 1rem; color: var(--marron); }
+  .pct-bar-wrap { display: flex; align-items: center; gap: 0.5rem; }
+  .pct-bar-bg { height: 6px; width: 80px; background: #e0d0c0; border-radius: 3px; overflow: hidden; }
+  .pct-bar-fill { height: 100%; background: var(--verde); border-radius: 3px; }
+
+  /* ======================== MERCADO ======================== */
+  #mercado { background: var(--beige); }
+
+  .stats-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(91,64,53,.1);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .5s, transform .5s;
+  }
+  .stat-card.visible { opacity: 1; transform: translateY(0); }
+
+  .donut-wrap {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 1rem;
+  }
+  .donut-wrap svg { transform: rotate(-90deg); }
+  .donut-bg { fill: none; stroke: var(--beige); stroke-width: 10; }
+  .donut-fill { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dasharray 1.5s ease; }
+  .donut-num {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 1.3rem;
+    color: var(--marron);
+  }
+
+  .stat-card h4 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--marron);
+    line-height: 1.3;
+  }
+
+  /* ======================== NOSOTROS ======================== */
+  #nosotros { background: #fff; }
+
+  .mv-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .mv-card {
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .mv-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    opacity: .15;
+  }
+  .mv-mision { background: var(--verde); color: #fff; }
+  .mv-mision::before { background: #fff; }
+  .mv-vision { background: var(--marron); color: #fff; }
+  .mv-vision::before { background: var(--amarillo); }
+
+  .mv-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .mv-card h3 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--amarillo);
+  }
+  .mv-card p { font-size: 0.92rem; line-height: 1.75; opacity: .92; }
+
+  /* ======================== GALERÍA ======================== */
+  .gallery-section { background: var(--beige); }
+
+  .gallery-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 220px 220px;
+    gap: 1rem;
+  }
+  .gallery-grid .g-item:first-child { grid-row: span 2; }
+
+  /* REEMPLAZAR POR FOTOS REALES DEL PRODUCTO */
+  .g-item {
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #c8844a, #5B4035);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,.5);
+    font-size: 2.5rem;
+    position: relative;
+    transition: transform .3s;
+  }
+  .g-item::after {
+    content: '📸 Foto real del producto';
+    position: absolute;
+    bottom: 0.7rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,.5);
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+    white-space: nowrap;
+    font-family: 'Poppins', sans-serif;
+  }
+  .g-item:hover { transform: scale(1.02); }
+  .g-item:nth-child(1) { background: linear-gradient(135deg, #8B4513, #4a2509); }
+  .g-item:nth-child(2) { background: linear-gradient(135deg, #c8a84b, #7a5e20); }
+  .g-item:nth-child(3) { background: linear-gradient(135deg, #7AA83A, #3d5c1a); }
+  .g-item:nth-child(4) { background: linear-gradient(135deg, #F45A29, #8b2a10); }
+  .g-item:nth-child(5) { background: linear-gradient(135deg, #5B4035, #2e1f18); }
+
+  /* ======================== TESTIMONIOS ======================== */
+  .testimonios-section { background: #fff; }
+
+  .testimonios-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .testi-card {
+    background: var(--beige);
+    border-radius: 20px;
+    padding: 2rem 1.8rem;
+    border-left: 5px solid var(--naranja);
+    transition: all .3s;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .testi-card.visible { opacity: 1; transform: translateY(0); }
+  .testi-card:hover { transform: translateY(-5px); box-shadow: 0 10px 28px rgba(244,90,41,.15); }
+
+  .testi-stars { color: var(--amarillo); font-size: 1.1rem; margin-bottom: 0.7rem; }
+  .testi-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--marron);
+    font-style: italic;
+    margin-bottom: 1.2rem;
+  }
+  .testi-name {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    color: var(--naranja);
+    font-size: 0.95rem;
+  }
+  .testi-loc { font-size: 0.78rem; color: #999; }
+
+  /* ======================== CTA FINAL ======================== */
+  .cta-final {
+    background: var(--naranja);
+    text-align: center;
+    padding: 5rem 4%;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-final::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: rgba(255,255,255,.08);
+    border-radius: 50%;
+    top: -100px; left: -100px;
+  }
+  .cta-final::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,.06);
+    border-radius: 50%;
+    bottom: -80px; right: -80px;
+  }
+  .cta-final h2 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: #fff;
+    margin-bottom: 0.8rem;
+    position: relative; z-index: 1;
+  }
+  .cta-final p { color: rgba(255,255,255,.85); font-size: 1rem; margin-bottom: 2rem; position: relative; z-index: 1; }
+  .btn-cta-final {
+    background: #fff;
+    color: var(--naranja);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 900;
+    font-size: 1.2rem;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,.2);
+    transition: all .25s;
+    position: relative; z-index: 1;
+  }
+  .btn-cta-final:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 14px 40px rgba(0,0,0,.3); }
+
+  /* ======================== FOOTER ======================== */
+  footer {
+    background: var(--amarillo);
+    color: var(--marron);
+    padding: 3.5rem 4% 1.5rem;
+  }
+
+  .footer-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .footer-brand .logo-text {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--naranja);
+    margin-bottom: 0.5rem;
+  }
+  .footer-brand .logo-text span { color: var(--verde); }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.6; color: #5b3d2a; margin-bottom: 1.2rem; }
+
+  .social-links { display: flex; gap: 0.7rem; }
+  .social-link {
+    width: 40px; height: 40px;
+    background: var(--marron);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all .2s;
+  }
+  .social-link:hover { background: var(--naranja); transform: translateY(-3px); }
+
+  .footer-section h4 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: var(--marron);
+  }
+  .footer-section ul { list-style: none; }
+  .footer-section ul li { margin-bottom: 0.5rem; }
+  .footer-section ul li a {
+    text-decoration: none;
+    color: #5b3d2a;
+    font-size: 0.88rem;
+    transition: color .2s;
+  }
+  .footer-section ul li a:hover { color: var(--naranja); }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.88rem;
+    color: #5b3d2a;
+  }
+  .contact-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 2px solid rgba(91,64,53,.2);
+    padding-top: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: #7a5a45;
+  }
+
+  /* ======================== WAVE DIVIDERS ======================== */
+  .wave-top svg, .wave-bottom svg { display: block; }
+
+  /* ======================== ANIMATIONS ======================== */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* ======================== RESPONSIVE ======================== */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-visual { order: -1; }
+    .product-ring { width: 280px; height: 280px; }
+    .product-placeholder { width: 220px; height: 220px; }
+
+    .nutrition-wrap { grid-template-columns: 1fr; }
+    .mv-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-grid .g-item:first-child { grid-row: span 1; }
+
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 700px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--beige); padding: 1rem; border-bottom: 3px solid var(--amarillo); }
+    .nav-links.open { display: flex; }
+    .nav-links li { width: 100%; }
+    .nav-links a { display: block; width: 100%; text-align: center; }
+    .hamburger { display: flex; }
+
+    .gallery-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav id="navbar">
+  <a href="#inicio" class="nav-logo">¡Me-<span>Únta!</span></a>
+
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#producto">Producto</a></li>
+    <li><a href="#beneficios">Beneficios</a></li>
+    <li><a href="#nutricion">Nutrición</a></li>
+    <li><a href="#mercado">Mercado</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#contacto" class="btn-cta-nav">🛒 Comprar Ahora</a></li>
+  </ul>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section id="inicio">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="hero-content">
+    <!-- TEXT -->
+    <div>
+      <div class="hero-badge">🌿 100% Vegano · Hecho en Perú</div>
+
+      <h1 class="hero-title">
+        <span class="line1">Sabor y Energía</span>
+        <span class="line2">que se</span>
+        <span class="line3">Untan</span>
+      </h1>
+
+      <p class="hero-sub">
+        Crema untable vegana elaborada con cacao, maní, cañihua y algarrobo, diseñada para brindar energía natural, proteína vegetal y un sabor excepcional.
+      </p>
+
+      <div class="hero-price">
+        <span class="price-label">S/ 9.90</span>
+        <span class="price-main">S/ 6.90</span>
+        <span class="price-tag">Promo</span>
+      </div>
+
+      <div class="hero-btns">
+        <a href="#contacto" class="btn-primary">🛒 Comprar Ahora</a>
+        <a href="#producto" class="btn-secondary">Conocer Más ↓</a>
+      </div>
+    </div>
+
+    <!-- PRODUCT VISUAL -->
+    <div class="hero-visual">
+      <div class="product-ring">
+        <!-- REEMPLAZAR POR IMAGEN REAL DEL PRODUCTO -->
+        <div class="product-placeholder">
+          <span class="jar-icon">🫙</span>
+          <span>Imagen del<br>Producto</span>
+        </div>
+      </div>
+      <div class="float-sticker sticker-v">✓ Sin<br>conservantes</div>
+      <div class="float-sticker sticker-o">⭐ Premio<br>al Sabor</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BENEFICIOS ========== -->
+<section id="beneficios">
+  <div class="section-header">
+    <p class="section-eyebrow">Nuestras ventajas</p>
+    <h2 class="section-title">¿Por qué elegir <span>¡Me-Únta!</span>?</h2>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">🌱</div>
+      <h3>100% Vegano</h3>
+      <p>Completamente libre de ingredientes de origen animal. Disfruta sin culpa.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">💪</div>
+      <h3>Alto contenido de proteína vegetal</h3>
+      <p>Cada porción aporta proteína de calidad para mantener tu cuerpo activo.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">⚡</div>
+      <h3>Energía natural</h3>
+      <p>Superalimentos andinos que te dan la energía que necesitas sin estimulantes artificiales.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🇵🇪</div>
+      <h3>Ingredientes peruanos</h3>
+      <p>Cañihua, algarrobo y cacao de nuestra tierra. Orgullo nacional en cada cucharada.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🚫</div>
+      <h3>Sin conservantes artificiales</h3>
+      <p>Formulación limpia y honesta. Solo lo que la naturaleza tiene para darte.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🌾</div>
+      <h3>Fuente de fibra alimentaria</h3>
+      <p>Contribuye a tu bienestar digestivo y te mantiene satisfecho por más tiempo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== INGREDIENTES ========== -->
+<section id="producto">
+  <div class="section-header">
+    <p class="section-eyebrow">Nuestros ingredientes</p>
+    <h2 class="section-title">Superalimentos que hacen <span>la diferencia</span></h2>
+  </div>
+
+  <div class="ingredients-grid">
+    <div class="ingredient-card">
+      <!-- REEMPLAZAR POR FOTOS REALES DEL PRODUCTO -->
+      <div class="ingredient-img ing-canihua">🌾</div>
+      <div class="ingredient-body">
+        <h3>Cañihua</h3>
+        <p>Proteína, hierro y fibra. El supergrano andino que potencia tu energía.</p>
+      </div>
+    </div>
+    <div class="ingredient-card">
+      <!-- REEMPLAZAR POR FOTOS REALES DEL PRODUCTO -->
+      <div class="ingredient-img ing-algarrobo">🌿</div>
+      <div class="ingredient-body">
+        <h3>Algarrobo</h3>
+        <p>Fuente natural de calcio y energía. Endulza de forma saludable.</p>
+      </div>
+    </div>
+    <div class="ingredient-card">
+      <!-- REEMPLAZAR POR FOTOS REALES DEL PRODUCTO -->
+      <div class="ingredient-img ing-cacao">🍫</div>
+      <div class="ingredient-body">
+        <h3>Cacao</h3>
+        <p>Antioxidantes naturales. El sabor que todos amamos, en su forma más pura.</p>
+      </div>
+    </div>
+    <div class="ingredient-card">
+      <!-- REEMPLAZAR POR FOTOS REALES DEL PRODUCTO -->
+      <div class="ingredient-img ing-mani">🥜</div>
+      <div class="ingredient-body">
+        <h3>Maní</h3>
+        <p>Proteína vegetal y grasas saludables. La base cremosa que te encantará.</p>
+      </div>
+    </div>
+    <div class="ingredient-card">
+      <!-- REEMPLAZAR POR FOTOS REALES DEL PRODUCTO -->
+      <div class="ingredient-img ing-coco">🥥</div>
+      <div class="ingredient-body">
+        <h3>Coco</h3>
+        <p>Textura cremosa y sabor tropical. El toque especial que marca la diferencia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NUTRICIÓN ========== -->
+<section id="nutricion">
+  <div class="section-header">
+    <p class="section-eyebrow">Transparencia total</p>
+    <h2 class="section-title">Información <span>Nutricional</span></h2>
+  </div>
+
+  <div class="nutrition-wrap">
+    <!-- Card destacada -->
+    <div class="nutrition-card">
+      <h3>📊 Información Nutricional</h3>
+      <div class="nut-row"><span class="nut-label">Tamaño de porción</span><span class="nut-val">1 cucharada (15 g)</span></div>
+      <div class="nut-row"><span class="nut-label">Porciones por envase</span><span class="nut-val">Aprox. 8</span></div>
+      <div class="nut-row"><span class="nut-label">Energía por porción</span><span class="nut-val">81.22 kcal</span></div>
+      <div class="nut-row"><span class="nut-label">Proteína</span><span class="nut-val">3.18 g</span></div>
+      <div class="nut-row"><span class="nut-label">Fibra</span><span class="nut-val">1.13 g</span></div>
+      <p class="nut-note">Los porcentajes del Requerimiento Diario (%RD) indican cuánto contribuye un nutriente a una dieta de 2000 kcal.</p>
+    </div>
+
+    <!-- Tabla -->
+    <div class="nutrition-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nutriente</th>
+            <th>Porción (15g)</th>
+            <th>%RD</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Energía</td>
+            <td>81.22 kcal</td>
+            <td>
+              <div class="pct-bar-wrap">
+                4.06%
+                <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:4.06%"></div></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Grasa Total</td>
+            <td>6.39 g</td>
+            <td>
+              <div class="pct-bar-wrap">
+                9.12%
+                <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:9.12%"></div></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Sodio</td>
+            <td>1.80 mg</td>
+            <td>
+              <div class="pct-bar-wrap">
+                0.08%
+                <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:0.08%"></div></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Carbohidratos</td>
+            <td>4.38 g</td>
+            <td>
+              <div class="pct-bar-wrap">
+                1.59%
+                <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:1.59%"></div></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Fibra</td>
+            <td>1.13 g</td>
+            <td>
+              <div class="pct-bar-wrap">
+                4.02%
+                <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:4.02%"></div></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Azúcares</td>
+            <td>0.93 g</td>
+            <td>
+              <div class="pct-bar-wrap">
+                1.86%
+                <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:1.86%"></div></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Proteína</strong></td>
+            <td><strong>3.18 g</strong></td>
+            <td>
+              <div class="pct-bar-wrap">
+                <strong>6.36%</strong>
+                <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:6.36%; background: var(--naranja)"></div></div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MERCADO ========== -->
+<section id="mercado">
+  <div class="section-header">
+    <p class="section-eyebrow">Estudio de mercado</p>
+    <h2 class="section-title">Lo que dicen los <span>consumidores</span></h2>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card" data-pct="87.8" data-color="#7AA83A">
+      <div class="donut-wrap">
+        <svg viewBox="0 0 100 100" width="110" height="110">
+          <circle class="donut-bg" cx="50" cy="50" r="40"/>
+          <circle class="donut-fill" cx="50" cy="50" r="40" stroke="#7AA83A" stroke-dasharray="0 251"/>
+        </svg>
+        <div class="donut-num">87.8%</div>
+      </div>
+      <h4>Consume cremas untables regularmente</h4>
+    </div>
+    <div class="stat-card" data-pct="97.6" data-color="#F45A29">
+      <div class="donut-wrap">
+        <svg viewBox="0 0 100 100" width="110" height="110">
+          <circle class="donut-bg" cx="50" cy="50" r="40"/>
+          <circle class="donut-fill" cx="50" cy="50" r="40" stroke="#F45A29" stroke-dasharray="0 251"/>
+        </svg>
+        <div class="donut-num">97.6%</div>
+      </div>
+      <h4>Estaría dispuesto a probar ¡Me-Únta!</h4>
+    </div>
+    <div class="stat-card" data-pct="73.2" data-color="#F8C328">
+      <div class="donut-wrap">
+        <svg viewBox="0 0 100 100" width="110" height="110">
+          <circle class="donut-bg" cx="50" cy="50" r="40"/>
+          <circle class="donut-fill" cx="50" cy="50" r="40" stroke="#F8C328" stroke-dasharray="0 251"/>
+        </svg>
+        <div class="donut-num">73.2%</div>
+      </div>
+      <h4>Considera muy atractivo el producto</h4>
+    </div>
+    <div class="stat-card" data-pct="97.6" data-color="#5B4035">
+      <div class="donut-wrap">
+        <svg viewBox="0 0 100 100" width="110" height="110">
+          <circle class="donut-bg" cx="50" cy="50" r="40"/>
+          <circle class="donut-fill" cx="50" cy="50" r="40" stroke="#5B4035" stroke-dasharray="0 251"/>
+        </svg>
+        <div class="donut-num">97.6%</div>
+      </div>
+      <h4>Considera importante la proteína vegetal</h4>
+    </div>
+    <div class="stat-card" data-pct="75.6" data-color="#7AA83A">
+      <div class="donut-wrap">
+        <svg viewBox="0 0 100 100" width="110" height="110">
+          <circle class="donut-bg" cx="50" cy="50" r="40"/>
+          <circle class="donut-fill" cx="50" cy="50" r="40" stroke="#7AA83A" stroke-dasharray="0 251"/>
+        </svg>
+        <div class="donut-num">75.6%</div>
+      </div>
+      <h4>Lo recomendaría definitivamente</h4>
+    </div>
+    <div class="stat-card" data-pct="97.5" data-color="#F45A29">
+      <div class="donut-wrap">
+        <svg viewBox="0 0 100 100" width="110" height="110">
+          <circle class="donut-bg" cx="50" cy="50" r="40"/>
+          <circle class="donut-fill" cx="50" cy="50" r="40" stroke="#F45A29" stroke-dasharray="0 251"/>
+        </svg>
+        <div class="donut-num">97.5%</div>
+      </div>
+      <h4>Tiene intención de compra</h4>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NOSOTROS ========== -->
+<section id="nosotros">
+  <div class="section-header">
+    <p class="section-eyebrow">Quiénes somos</p>
+    <h2 class="section-title">Nuestra <span>Misión y Visión</span></h2>
+  </div>
+
+  <div class="mv-grid">
+    <div class="mv-card mv-mision">
+      <div class="mv-icon">🎯</div>
+      <h3>Misión</h3>
+      <p>Producir y comercializar crema untable de cacao y maní como producto nutritivo, comercializado en empresas minoristas de consumo masivo de Lambayeque y otras regiones, garantizando calidad, naturalidad y valor saludable, mediante operaciones eficientes que satisfagan las necesidades de nuestros clientes y fortalezcan nuestra presencia en el mercado.</p>
+    </div>
+    <div class="mv-card mv-vision">
+      <div class="mv-icon">🔭</div>
+      <h3>Visión</h3>
+      <p>Ser una marca líder a nivel nacional en alimentos saludables y funcionales, destacando en la categoría de cremas untables naturales por su valor nutricional, aporte energético y sabor natural, contribuyendo al bienestar físico de nuestros consumidores y al desarrollo sostenible del país.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALERÍA ========== -->
+<section class="gallery-section">
+  <div class="section-header">
+    <p class="section-eyebrow">Nuestro producto</p>
+    <h2 class="section-title">¡Me-Únta! <span>en acción</span></h2>
+  </div>
+
+  <div style="max-width:1100px; margin:0 auto;">
+    <!-- REEMPLAZAR POR FOTOS REALES DEL PRODUCTO -->
+    <div class="gallery-grid">
+      <div class="g-item">🫙</div>
+      <div class="g-item">🥜</div>
+      <div class="g-item">🍫</div>
+      <div class="g-item">🌾</div>
+      <div class="g-item">✨</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIOS ========== -->
+<section class="testimonios-section">
+  <div class="section-header">
+    <p class="section-eyebrow">Testimonios</p>
+    <h2 class="section-title">Lo que dicen <span>nuestros clientes</span></h2>
+  </div>
+
+  <div class="testimonios-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Excelente sabor y gran aporte nutricional. La uso cada mañana en mi tostada y me mantiene con energía todo el día."</p>
+      <div class="testi-name">María C.</div>
+      <div class="testi-loc">Chiclayo, Lambayeque</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Una alternativa saludable para toda la familia. Mis hijos la adoran y yo sé que están comiendo algo nutritivo y natural."</p>
+      <div class="testi-name">Luis M.</div>
+      <div class="testi-loc">Trujillo, La Libertad</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Me encanta que sea vegano y natural. La textura cremosa y el sabor son únicos. ¡No volvería a otra crema untable!"</p>
+      <div class="testi-name">Ana R.</div>
+      <div class="testi-loc">Lima, Perú</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA FINAL ========== -->
+<section class="cta-final" id="contacto">
+  <h2>🌿 Lleva energía natural a tu día</h2>
+  <p>Pide tu ¡Me-Únta! hoy y descubre el sabor de los superalimentos peruanos</p>
+  <a href="https://wa.me/51921846310" target="_blank" class="btn-cta-final">🛒 Comprar Ahora</a>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-grid">
+    <!-- Brand -->
+    <div class="footer-brand">
+      <div class="logo-text">¡Me-<span>Únta!</span></div>
+      <p>Sabor, energía y mucha diversión en cada cucharada. Hecho en Lambayeque con amor y superalimentos andinos.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Instagram">📷</a>
+        <a href="#" class="social-link" title="Facebook">📘</a>
+        <!-- COLOCAR ENLACE OFICIAL DE TIKTOK -->
+        <a href="#" class="social-link" title="TikTok">🎵</a>
+      </div>
+    </div>
+
+    <!-- Links -->
+    <div class="footer-section">
+      <h4>Explora</h4>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#producto">Producto</a></li>
+        <li><a href="#beneficios">Beneficios</a></li>
+        <li><a href="#nutricion">Nutrición</a></li>
+        <li><a href="#mercado">Mercado</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-section">
+      <h4>Contáctanos</h4>
+      <div class="contact-item">
+        <span class="contact-icon">📱</span>
+        <span>+51 921 846 310<br>+51 949 049 385</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">✉️</span>
+        <a href="mailto:contacto@me-unta.pe" style="color:#5b3d2a; text-decoration:none;">contacto@me-unta.pe</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <span>Lambayeque, Perú</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>Hecho con ❤️ por ¡Me-Únta! © 2026</span>
+    <span>Todos los derechos reservados</span>
+  </div>
+</footer>
+
+<script>
+  // --- Hamburger menu ---
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // --- Scroll animations ---
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const delay = el.dataset.delay || 0;
+        setTimeout(() => el.classList.add('visible'), delay);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  // Benefit cards stagger
+  document.querySelectorAll('.benefit-card').forEach((card, i) => {
+    card.dataset.delay = i * 80;
+    card.style.transition = `opacity .5s ${i * 0.08}s, transform .5s ${i * 0.08}s`;
+    observer.observe(card);
+  });
+
+  // Ingredient cards
+  document.querySelectorAll('.ingredient-card').forEach((card, i) => {
+    card.dataset.delay = i * 80;
+    card.style.transition = `opacity .5s ${i * 0.08}s, transform .5s ${i * 0.08}s`;
+    observer.observe(card);
+  });
+
+  // Testimonios
+  document.querySelectorAll('.testi-card').forEach((card, i) => {
+    card.style.transition = `opacity .5s ${i * 0.15}s, transform .5s ${i * 0.15}s`;
+    observer.observe(card);
+  });
+
+  // Stat cards + donut animation
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const card = entry.target;
+        card.classList.add('visible');
+        const pct = parseFloat(card.dataset.pct);
+        const circumference = 2 * Math.PI * 40; // r=40
+        const dashValue = (pct / 100) * circumference;
+        const fill = card.querySelector('.donut-fill');
+        if (fill) fill.style.strokeDasharray = `${dashValue} ${circumference}`;
+        statObserver.unobserve(card);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.stat-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.1}s`;
+    statObserver.observe(card);
+  });
+
+  // --- Navbar shadow on scroll ---
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.boxShadow = window.scrollY > 20 ? '0 2px 20px rgba(91,64,53,.15)' : 'none';
+  });
+</script>
+</body>
+</html>
